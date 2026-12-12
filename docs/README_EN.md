@@ -437,6 +437,15 @@ Reference approach:
 | [StarRailCopilot](https://github.com/LmeSzinc/StarRailCopilot) | Emulator · 星铁速溶茶 | Active |
 | [Auto_Simulated_Universe](https://github.com/CHNZYX/Auto_Simulated_Universe) | Simulated Universe | Active |
 
+### Using the PC while the script runs
+
+Fhoe-Rail takes over the mouse and keyboard while it runs, so the machine is unusable for anything else during that time. With only one PC, you either wait it out or buy a second one.
+
+There is another option: give Windows a second session. The script keeps running on the original desktop while you work on another, and neither steals input from the other.
+
+[windows-rdp-skills](https://github.com/linruowuyin/windows-rdp-skills) does this. It supports Windows 10/11 client editions including Home, snapshots the system before deploying, and can be undone in one step; it runs entirely locally with no cloud dependency. You can also connect from a phone, tablet or another PC and the experience feels local.
+
+
 ---
 
 ## Contributors
