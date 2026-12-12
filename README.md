@@ -445,6 +445,15 @@ Fhoe-Rail 是一个运行在 **Windows** 上的《崩坏：星穹铁道》**锄�
 | [StarRailCopilot](https://github.com/LmeSzinc/StarRailCopilot) | 模拟器项目 · 星铁速溶茶 | 活跃 |
 | [Auto_Simulated_Universe](https://github.com/CHNZYX/Auto_Simulated_Universe) | 模拟宇宙项目 | 活跃 |
 
+### 跑脚本时还想用电脑
+
+Fhoe-Rail 跑起来要独占鼠标键盘，那段时间人是没法操作这台机器的。只有一台电脑的话，要么等它跑完，要么再买一台。
+
+还有个办法：给 Windows 开第二个会话。脚本留在原来的桌面继续跑，你从另一个桌面干活，两边输入互不抢占。
+
+[windows-rdp-skills](https://github.com/linruowuyin/windows-rdp-skills) 做这件事。支持 Win10/11 客户端版（家庭版也可以），部署前自动拍快照，不想用了能一键撤干净；纯本地运行，不依赖云服务。手机、平板或另一台电脑也能连进来，操作手感跟本地一样。
+
+
 ---
 
 ## 贡献者
