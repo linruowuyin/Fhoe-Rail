@@ -1,3 +1,4 @@
+import sys
 """屏幕截图 —— 唯一直接调用 PrintWindow / ImageGrab 的地方。
 
 这一层只负责「把窗口像素取出来」，不做任何识别。取出来的帧统一是
@@ -105,6 +106,9 @@ class ScreenSource:
 
         :return: PIL 图像（RGB 序），失败返回 None
         """
+        # [Linux port] PrintWindow 是 Win32 API，Linux 下直接放弃走 ImageGrab fallback
+        if sys.platform != "win32":
+            return None
         width, height = region[2], region[3]
 
         hwnd_dc = win32gui.GetWindowDC(hwnd)

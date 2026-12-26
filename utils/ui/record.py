@@ -82,7 +82,9 @@ def record_main():
         time.sleep(0.5)
         win32api.mouse_event(win32con.MOUSEEVENTF_LEFTUP, x, y, 0, 0)
 
-    real_width = cfg.read_json_file("config.json")['real_width']
+    # [Linux port] real_width 由 get_width.py 写入，但主链路从不调用 get_width，
+    # config 默认 0 → 按方向键时 int(x*1295/0) 除零崩溃。这里兜底 1920。
+    real_width = cfg.read_json_file("config.json").get("real_width") or 1920
 
     def on_press(key):
         nonlocal last_time, key_down_time

@@ -18,6 +18,10 @@ import traceback
 
 import pyuac
 
+# [Linux port] 在非 Windows 上把 win32* 调用替换成 X11 兼容层；Windows 下 no-op。
+from utils.drivers import win32shim
+win32shim.install()
+
 # 日文系统(cp932)下中文输出会崩,统一把 stdout/stderr 改成 UTF-8
 # 要在 import utils.core.log 之前执行
 for _stream in (sys.stdout, sys.stderr):
@@ -86,6 +90,22 @@ from utils.drivers.window import Window
 from utils.vision import samples
 
 cfg = ConfigurationManager()
+
+# [Linux port] Windows 下 real_width/real_height 由 get_width.py 写入；Linux 主链路
+# 从不调用 get_width（它只被 tools/test.py 用），config 默认 0 → --record 按方向键时
+# int(x*1295/0) 除零崩溃。这里非 win32 用 X11 屏幕尺寸兜底写入，保证录制换算正确。
+if sys.platform != "win32":
+    try:
+        from utils.drivers import _x11
+        _sw, _sh = _x11.screen_size()
+        if _sw and _sh:
+            ConfigurationManager.modify_json_file(
+                ConfigurationManager.CONFIG_FILE_NAME, "real_width", _sw)
+            ConfigurationManager.modify_json_file(
+                ConfigurationManager.CONFIG_FILE_NAME, "real_height", _sh)
+    except Exception:
+        pass  # 无 DISPLAY 等环境缺失时不阻塞启动；record.py 侧还有 or 1920 兜底
+
 time_mgr = TimeUtils()
 map_info_instance = MapInfo()
 setting = Setting()
@@ -480,7 +500,27 @@ def run_once(
     shutdown(shutdown_type)
 
 
+def _release_keys_on_exit():
+    """进程退出（含 SIGTERM / atexit）前 best-effort 释放按键，防 XTEST 幽灵按键。"""
+    try:
+        from utils.drivers.keyboard_event import KeyboardEvent
+        KeyboardEvent.release_all()
+    except Exception:
+        pass
+
+
 if __name__ == "__main__":
+    import atexit
+    import signal as _signal
+    atexit.register(_release_keys_on_exit)
+    if sys.platform != "win32":
+        def _sigterm_handler(_signum, _frame):
+            _release_keys_on_exit()
+            os._exit(0)
+        try:
+            _signal.signal(_signal.SIGTERM, _sigterm_handler)
+        except Exception:
+            pass
     try:
         if _ensure_admin():
             pass  # 已提权，子进程继续；runAsAdmin(wait=True) 会等它结束

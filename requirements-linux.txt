@@ -1,0 +1,31 @@
+# Fhoe-Rail Linux/云游戏适配依赖清单
+# 与 requirements.txt 的区别：去掉了 Windows-only 依赖（pywin32 / pyuac / winotify），
+# 并补上云游戏 CDP 桥接所需的 selenium。Linux 下请用本文件安装：
+#   pip install -r requirements-linux.txt
+#
+# 说明：
+# - pywin32 / winotify / pyuac：Windows 专属，Linux 无对应物，已移除；
+#   云游戏路径下的 win32 调用由 utils/drivers/win32shim.py 提供桩实现。
+# - keyboard：Linux 可安装，但 F7~F10 暂停热键在无头服务器上读 /dev/input/event*
+#   拿不到物理键盘（见 README 问题追踪 N4），属功能受限而非安装失败，故保留。
+
+numpy
+opencv-python
+PyAutoGUI
+PyGetWindow
+pyperclip
+PyRect
+PyScreeze
+pytweening
+Pillow
+orjson
+loguru
+httpx
+tqdm
+pynput
+questionary
+requests
+keyboard
+onepush
+docopt
+selenium
